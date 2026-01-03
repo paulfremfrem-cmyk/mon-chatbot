@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant Analyse I - Plein Écran</title>
+    <style>
+        /* On prépare la page pour occuper tout l'espace disponible */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background-color: #1f2937; /* Couleur de fond sombre pour correspondre au thème */
+        }
+
+        /* ON CACHE LE BOUTON BULLE */
+        .cbw-btn {
+            display: none !important;
+        }
+
+        /* FORCE LE PANEL EN PLEIN ÉCRAN RÉEL */
+        .cbw-panel {
+            display: flex !important; 
+            position: fixed !important;
+            inset: 0 !important; 
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            max-height: 100vh !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            z-index: 2147483647 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <script 
+        id="chatbot-script" 
+        defer 
+        src="https://botafogo.epfl.ch/js/chatbot.js" 
+        data-webhook="https://botafogo.epfl.ch/n8n/webhook/d1022362-c8df-4bcb-bd18-f95d1a7d024e" 
+        data-title="Assistant Analyse I" 
+        data-placeholder="Posez votre question..." 
+        data-buttontext="Envoyer" 
+        data-accent="#6366f1" 
+        data-fullscreen="1" 
+        data-timestamps="1" 
+        data-username="Paul Evan Fabrice Frémondière">
+    </script>
+
+    <script>
+        // On force les réglages dans la mémoire du navigateur avant que le script ne démarre
+        localStorage.setItem('cbw-open', 'true');
+        localStorage.setItem('cbw-fullscreen', 'true');
+        localStorage.setItem('cbw-theme', 'dark'); // Force le mode sombre vu sur ta capture
+    </script>
+
+</body>
+</html>
